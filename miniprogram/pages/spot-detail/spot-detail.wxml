@@ -1,0 +1,111 @@
+<view class="detail-page" wx:if="{{spot}}">
+  <!-- 全屏沉浸式顶部封面 -->
+  <view class="hero-wrap">
+    <image class="detail-cover" src="{{spot.fullCoverImg}}" mode="aspectFill" />
+    <view class="hero-mask"></view>
+    <view class="fav-float {{favorited ? 'fav-active' : ''}}" bindtap="toggleFavorite">
+      {{favorited ? '★ 已收藏' : '☆ 收藏景点'}}
+    </view>
+    <view class="hero-bottom">
+      <view class="hero-price">{{spot.price > 0 ? '¥' + spot.price + ' / 人' : '免费分时预约'}}</view>
+      <view class="hero-open">开放时间 {{spot.openTime}}</view>
+    </view>
+  </view>
+
+  <!-- 重叠圆角主内容区 -->
+  <view class="sheet">
+    <view class="card">
+      <view class="spot-title">{{spot.name}}</view>
+      <view class="spot-summary">{{spot.summary}}</view>
+
+      <view class="action-grid">
+        <view class="act-box" bindtap="openNavigation">
+          <view class="act-label">地址导航</view>
+          <view class="act-val">{{spot.address}}</view>
+        </view>
+        <view class="act-box" wx:if="{{spot.phone}}" bindtap="callPhone">
+          <view class="act-label">咨询电话</view>
+          <view class="act-val">{{spot.phone}}</view>
+        </view>
+      </view>
+
+      <view class="desc">{{spot.description}}</view>
+    </view>
+
+    <!-- 分时段预约区 -->
+    <view class="card">
+      <view class="block-title">选择游玩日期与时段</view>
+      <view wx:if="{{dateGroups.length === 0}}" class="muted">近期暂无可预约时段</view>
+
+      <scroll-view wx:if="{{dateGroups.length}}" class="date-tabs" scroll-x>
+        <view
+          wx:for="{{dateGroups}}"
+          wx:key="date"
+          class="date-pill {{activeDate === item.date ? 'active' : ''}}"
+          bindtap="selectDate"
+          data-date="{{item.date}}"
+        >{{item.date}}</view>
+      </scroll-view>
+
+      <view class="schedule-grid">
+        <view
+          wx:for="{{currentDateSchedules}}"
+          wx:key="id"
+          class="schedule-item {{selectedScheduleId === item.id ? 'selected' : ''}} {{item.remainCount <= 0 ? 'sold-out' : ''}}"
+          bindtap="selectSchedule"
+          data-id="{{item.id}}"
+          data-remain="{{item.remainCount}}"
+        >
+          <view class="sch-slot">{{item.timeSlot}}</view>
+          <view class="sch-remain">{{item.remainCount > 0 ? '余 ' + item.remainCount + ' / ' + item.totalCount : '已约满'}}</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">预约人数（1~10人）</text>
+        <view class="stepper">
+          <view class="step-btn" bindtap="changeCount" data-delta="-1">−</view>
+          <text class="step-val">{{visitorCount}}</text>
+          <view class="step-btn" bindtap="changeCount" data-delta="1">+</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">联系人</text>
+        <input class="form-input" placeholder="请输入姓名" value="{{contactName}}" bindinput="onInput" data-key="contactName" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">手机号</text>
+        <input class="form-input" type="number" maxlength="11" placeholder="请输入11位手机号" value="{{contactPhone}}" bindinput="onInput" data-key="contactPhone" />
+      </view>
+      <view class="form-row no-border">
+        <text class="form-label">备注</text>
+        <input class="form-input" placeholder="选填（如携带儿童、预计抵达时间）" value="{{remark}}" bindinput="onInput" data-key="remark" />
+      </view>
+
+      <view class="total-bar">
+        <view>
+          <view class="muted">预计费用合计</view>
+          <view class="total-price">{{totalPriceText}}</view>
+        </view>
+        <view class="submit-pill" bindtap="submitBooking">
+          {{submitting ? '提交中...' : '确认预约'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 游客评价列表 -->
+    <view class="card">
+      <view class="block-title">游客真实评价（{{reviews.length}}）</view>
+      <view wx:if="{{reviews.length === 0}}" class="muted">暂无评价，核销游玩后可率先分享体验~</view>
+      <view wx:for="{{reviews}}" wx:key="id" class="review-item">
+        <view class="review-head">
+          <text class="review-user">{{item.nickname}}</text>
+          <text class="review-stars">{{item.rating}} ★</text>
+        </view>
+        <view class="review-content">{{item.content}}</view>
+        <view class="muted">{{item.createTime}}</view>
+      </view>
+    </view>
+  </view>
+</view>

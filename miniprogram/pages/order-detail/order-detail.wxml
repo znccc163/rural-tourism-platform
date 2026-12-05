@@ -1,0 +1,62 @@
+<view class="container" wx:if="{{order}}">
+  <!-- 实体票根风格电子入园凭证 -->
+  <view class="ticket">
+    <view class="ticket-top">
+      <view class="ticket-badge">{{statusText}}</view>
+      <view class="ticket-spot">{{spot ? spot.name : '乡村景点'}}</view>
+      <view class="ticket-meta">{{order.playDate}} · {{order.timeSlot}} · {{order.visitorCount}}人</view>
+    </view>
+
+    <!-- 左右撕口 + 虚线分隔 -->
+    <view class="ticket-tear">
+      <view class="notch notch-l"></view>
+      <view class="dash-line"></view>
+      <view class="notch notch-r"></view>
+    </view>
+
+    <view class="ticket-bottom">
+      <view class="verify-label">入园电子二维码（出示给管理员扫码或核销）</view>
+      <view class="qr-frame">
+        <canvas type="2d" id="qrCanvas" class="qr-canvas" />
+      </view>
+      <view class="verify-code">{{order.verifyCode}}</view>
+      <view class="muted">预约单号 {{order.orderNo}}</view>
+    </view>
+  </view>
+
+  <!-- 订单信息明细 -->
+  <view class="card">
+    <view class="detail-row"><text class="muted">预约游玩日期</text><text class="val">{{order.playDate}}</text></view>
+    <view class="detail-row"><text class="muted">预约时段</text><text class="val">{{order.timeSlot}}</text></view>
+    <view class="detail-row"><text class="muted">预约人数</text><text class="val">{{order.visitorCount}} 人</text></view>
+    <view class="detail-row"><text class="muted">预计费用</text><text class="price">¥{{order.totalAmount}}</text></view>
+    <view class="detail-row"><text class="muted">联系人</text><text class="val">{{order.contactName}} ({{order.contactPhone}})</text></view>
+    <view class="detail-row" wx:if="{{order.remark}}"><text class="muted">备注</text><text class="val">{{order.remark}}</text></view>
+    <view class="detail-row" wx:if="{{order.verifyTime}}"><text class="muted">核销时间</text><text class="val">{{order.verifyTime}}</text></view>
+    <view class="detail-row" wx:if="{{order.cancelReason}}"><text class="muted">取消原因</text><text class="val">{{order.cancelReason}}</text></view>
+
+    <view wx:if="{{order.status === 0}}" class="btn-outline cancel-btn" bindtap="cancelOrder">取消预约（自动退回名额）</view>
+  </view>
+
+  <!-- 已完成订单评价区 -->
+  <view wx:if="{{order.status === 1}}" class="card">
+    <view class="review-title">分享本次乡村游玩体验</view>
+    <view class="star-row">
+      <text
+        wx:for="{{[1,2,3,4,5]}}"
+        wx:key="*this"
+        class="star {{item <= rating ? 'star-on' : ''}}"
+        bindtap="setRating"
+        data-star="{{item}}"
+      >★</text>
+      <text class="muted" style="margin-left: 16rpx;">{{rating}} 分好评</text>
+    </view>
+    <textarea
+      class="review-textarea"
+      placeholder="写下景点的真实体验，帮助其他周末出行的游客~"
+      value="{{reviewContent}}"
+      bindinput="onReviewInput"
+    />
+    <view class="btn-primary" bindtap="submitReview">发布游玩评价</view>
+  </view>
+</view>

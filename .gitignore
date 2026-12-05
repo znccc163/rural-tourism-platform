@@ -1,0 +1,22 @@
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Maven / Java
+backend/target/
+*.log
+
+# Node / Frontend
+admin-web/node_modules/
+admin-web/dist/
+
+# Local secrets & uploads
+*.local.yml
+application-local.yml
+.env
+.env.local
+backend/uploads/
+uploads/

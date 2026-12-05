@@ -1,0 +1,38 @@
+<view class="map-page">
+  <map
+    class="rural-map"
+    latitude="{{centerLat}}"
+    longitude="{{centerLng}}"
+    scale="11"
+    markers="{{markers}}"
+    bindmarkertap="onMarkerTap"
+    show-location
+  />
+
+  <view class="list-sheet">
+    <view class="sheet-header">
+      <text class="sheet-title">📍 周边乡村景点（按 Haversine 球面距离排序）</text>
+      <text class="loc-btn" bindtap="locateMe">重新定位</text>
+    </view>
+
+    <scroll-view scroll-y class="nearby-scroll">
+      <view wx:for="{{nearbyList}}" wx:key="spotId" class="nearby-card">
+        <view class="nb-main" bindtap="goDetail" data-id="{{item.spot.id}}">
+          <view class="nb-top">
+            <text class="nb-name">{{item.spot.name}}</text>
+            <text class="nb-dist">距您 {{item.distanceKm}} km</text>
+          </view>
+          <view class="muted">{{item.spot.address}}</view>
+          <view class="nb-tags">
+            <text class="tag">{{item.spot.price > 0 ? '¥' + item.spot.price : '免费预约'}}</text>
+            <text class="muted">开放：{{item.spot.openTime}}</text>
+          </view>
+        </view>
+        <view class="nb-actions">
+          <view class="nav-btn" bindtap="openNav" data-item="{{item}}">🧭 导航</view>
+          <view class="book-btn" bindtap="goDetail" data-id="{{item.spot.id}}">去预约</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="status-tabs">
+    <view class="st-tab {{activeStatus === null ? 'active' : ''}}" bindtap="switchTab" data-status="{{null}}">全部</view>
+    <view class="st-tab {{activeStatus === 0 ? 'active' : ''}}" bindtap="switchTab" data-status="{{0}}">待核销</view>
+    <view class="st-tab {{activeStatus === 1 ? 'active' : ''}}" bindtap="switchTab" data-status="{{1}}">已完成</view>
+    <view class="st-tab {{activeStatus === 2 ? 'active' : ''}}" bindtap="switchTab" data-status="{{2}}">已取消</view>
+  </view>
+
+  <view wx:if="{{!loggedIn}}" class="card empty-box">
+    <view style="margin-bottom: 24rpx;">登录后即可查看您的预约凭证与核销码</view>
+    <view class="btn-primary" bindtap="goLogin">去登录</view>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty-box">暂无预约记录，快去首页挑选乡村景点吧~</view>
+
+  <view wx:for="{{list}}" wx:key="orderId" class="card order-card" bindtap="goDetail" data-id="{{item.order.id}}">
+    <view class="order-top">
+      <text class="order-spot">{{item.spotName}}</text>
+      <text class="status-badge st-{{item.order.status}}">{{item.statusText}}</text>
+    </view>
+    <view class="order-line">📅 日期时段：{{item.order.playDate}} {{item.order.timeSlot}}</view>
+    <view class="order-line">👥 预约人数：{{item.order.visitorCount}} 人 ｜ 预计费用：¥{{item.order.totalAmount}}</view>
+    <view class="order-line" wx:if="{{item.order.status === 0}}">🎫 核销码：<text class="code-text">{{item.order.verifyCode}}</text></view>
+    <view class="order-footer">
+      <text class="muted">单号：{{item.order.orderNo}}</text>
+      <view class="actions">
+        <view
+          wx:if="{{item.order.status === 0}}"
+          class="mini-btn danger"
+          catchtap="cancelOrder"
+          data-id="{{item.order.id}}"
+        >取消预约</view>
+        <view class="mini-btn">查看凭证</view>
+      </view>
+    </view>
+  </view>
+</view>

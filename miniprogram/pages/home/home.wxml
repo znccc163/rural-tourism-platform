@@ -1,0 +1,133 @@
+<view class="home-page">
+  <!-- 沉浸式弧形绿野头部 -->
+  <view class="hero-top">
+    <view class="hero-greeting">
+      <view class="brand-title">山野青岚 · 乡游预约</view>
+      <view class="brand-sub">避开人潮 · 预约周末本地乡村慢生活</view>
+    </view>
+
+    <view class="search-capsule">
+      <input
+        class="search-input"
+        placeholder="搜草莓采摘、古村农家乐、溪畔露营..."
+        placeholder-style="color:#94a3b8;"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+  </view>
+
+  <view class="content-wrap">
+    <!-- 杂志风大图轮播（带底部暗角标题） -->
+    <swiper wx:if="{{banners.length}}" class="banner-swiper" indicator-dots indicator-active-color="#ffffff" autoplay circular interval="3800">
+      <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-spot-id="{{item.spotId}}">
+        <view class="banner-item">
+          <image class="banner-img" src="{{item.fullImageUrl}}" mode="aspectFill" lazy-load />
+          <view class="banner-scrim">
+            <view class="banner-tag">当季精选</view>
+            <view class="banner-caption">{{item.title}}</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 公告条 -->
+    <view wx:if="{{notices.length}}" class="notice-card">
+      <view class="notice-dot"></view>
+      <text class="notice-badge">出行提示</text>
+      <text class="notice-text">{{notices[0].title}}</text>
+    </view>
+
+    <!-- 地图导览高亮卡片 -->
+    <view class="map-hero" bindtap="goMap">
+      <view class="map-hero-left">
+        <view class="map-pill">GPS 球面距离导览</view>
+        <view class="map-title">探索身边的宝藏乡村景点</view>
+        <view class="map-sub">地图实时标点 · 自动按公里数排序 · 一键导航</view>
+      </view>
+      <view class="map-cta">去看看 →</view>
+    </view>
+
+    <!-- 猜你喜欢（智能推荐） -->
+    <view wx:if="{{recommendations.length}}" class="section-block">
+      <view class="section-header">
+        <view>
+          <text class="section-title">猜你喜欢</text>
+          <text class="section-pill">智能推荐</text>
+        </view>
+        <text class="muted">Item-CF 协同过滤</text>
+      </view>
+      <scroll-view class="rec-scroll" scroll-x>
+        <view
+          wx:for="{{recommendations}}"
+          wx:key="spotId"
+          class="rec-card"
+          bindtap="goDetail"
+          data-id="{{item.spot.id}}"
+        >
+          <view class="rec-cover-wrap">
+            <image class="rec-cover" src="{{item.fullCoverImg}}" mode="aspectFill" lazy-load />
+            <view class="rating-pill">★ {{item.avgRating}}</view>
+          </view>
+          <view class="rec-body">
+            <view class="rec-name">{{item.spot.name}}</view>
+            <view class="rec-reason">{{item.reason}}</view>
+            <view class="rec-bottom">
+              <text class="price-text">{{item.spot.price > 0 ? '¥' + item.spot.price : '免费预约'}}</text>
+              <text class="book-link">立即预约 ›</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 分类筛选胶囊 -->
+    <scroll-view class="category-scroll" scroll-x>
+      <view
+        class="cat-pill {{activeCategoryId === null ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{null}}"
+      >全部</view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat-pill {{activeCategoryId === item.id ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 精选景点列表（杂志风封面浮标卡片） -->
+    <view class="section-header">
+      <text class="section-title">本地乡村精选</text>
+      <text class="muted">共 {{spots.length}} 处开放预约</text>
+    </view>
+
+    <view wx:if="{{spots.length === 0}}" class="card empty-box">暂无匹配的乡村景点，换个关键词试试~</view>
+
+    <view
+      wx:for="{{spots}}"
+      wx:key="id"
+      class="spot-card"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="spot-img-wrap">
+        <image class="spot-cover" src="{{item.fullCoverImg}}" mode="aspectFill" lazy-load />
+        <view class="spot-hot-pill">{{item.viewCount}} 人浏览</view>
+        <view class="spot-price-pill">{{item.price > 0 ? '¥' + item.price + ' / 人' : '免费预约'}}</view>
+      </view>
+      <view class="spot-body">
+        <view class="spot-name">{{item.name}}</view>
+        <view class="spot-summary">{{item.summary}}</view>
+        <view class="spot-footer">
+          <text class="spot-addr">{{item.address}}</text>
+          <view class="spot-go">选时段预约</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

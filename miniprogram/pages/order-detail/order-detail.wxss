@@ -1,0 +1,152 @@
+.ticket {
+  border-radius: 26rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 14rpx 32rpx rgba(18, 49, 37, 0.12);
+}
+
+.ticket-top {
+  background: linear-gradient(135deg, #123125 0%, #246348 100%);
+  color: #ffffff;
+  padding: 34rpx 30rpx 28rpx;
+  text-align: center;
+}
+
+.ticket-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.ticket-spot {
+  font-size: 36rpx;
+  font-weight: 800;
+  margin-bottom: 10rpx;
+}
+
+.ticket-meta {
+  font-size: 24rpx;
+  color: rgba(216, 243, 220, 0.9);
+}
+
+.ticket-tear {
+  position: relative;
+  height: 36rpx;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.notch {
+  position: absolute;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: #f3f6f4;
+  top: 0;
+}
+
+.notch-l { left: -18rpx; }
+.notch-r { right: -18rpx; }
+
+.dash-line {
+  width: 100%;
+  margin: 0 28rpx;
+  border-top: 2rpx dashed #cbd5e1;
+}
+
+.ticket-bottom {
+  background: #ffffff;
+  padding: 18rpx 30rpx 36rpx;
+  text-align: center;
+}
+
+.verify-label {
+  font-size: 23rpx;
+  color: #64748b;
+  margin-bottom: 18rpx;
+}
+
+.qr-frame {
+  display: inline-flex;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #e2e8f0;
+  background: #ffffff;
+  margin-bottom: 18rpx;
+}
+
+.qr-canvas {
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.verify-code {
+  font-size: 46rpx;
+  font-weight: 800;
+  letter-spacing: 10rpx;
+  color: #d97706;
+  margin-bottom: 10rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f1f5f3;
+  font-size: 26rpx;
+}
+
+.val {
+  color: #132a1f;
+  font-weight: 600;
+}
+
+.price {
+  color: #d97706;
+  font-weight: 800;
+}
+
+.cancel-btn {
+  margin-top: 26rpx;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.review-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #132a1f;
+  margin-bottom: 16rpx;
+}
+
+.star-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.star {
+  font-size: 48rpx;
+  color: #d1d5db;
+  margin-right: 10rpx;
+}
+
+.star-on {
+  color: #f59e0b;
+}
+
+.review-textarea {
+  width: 100%;
+  height: 180rpx;
+  background: #f4f8f6;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  margin-bottom: 22rpx;
+  font-size: 26rpx;
+}

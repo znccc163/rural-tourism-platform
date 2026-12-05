@@ -1,0 +1,285 @@
+.detail-page {
+  padding-bottom: 40rpx;
+}
+
+.hero-wrap {
+  position: relative;
+  height: 440rpx;
+  width: 100%;
+}
+
+.detail-cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(16, 42, 32, 0.72) 100%);
+}
+
+.fav-float {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f6b4e;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.fav-active {
+  background: #1f6b4e;
+  color: #ffffff;
+}
+
+.hero-bottom {
+  position: absolute;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 58rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #ffffff;
+}
+
+.hero-price {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.hero-open {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sheet {
+  position: relative;
+  margin-top: -36rpx;
+  padding: 0 24rpx;
+}
+
+.spot-title {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #132a1f;
+  margin-bottom: 10rpx;
+}
+
+.spot-summary {
+  font-size: 26rpx;
+  color: #475569;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+
+.action-grid {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.act-box {
+  flex: 1;
+  background: #f4f8f6;
+  border-radius: 16rpx;
+  padding: 16rpx 18rpx;
+}
+
+.act-label {
+  font-size: 21rpx;
+  color: #1f6b4e;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.act-val {
+  font-size: 24rpx;
+  color: #132a1f;
+}
+
+.desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #475569;
+  line-height: 1.7;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f1f5f3;
+}
+
+.block-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #132a1f;
+  margin-bottom: 20rpx;
+}
+
+.date-tabs {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.date-pill {
+  display: inline-block;
+  padding: 12rpx 26rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  background: #f1f5f3;
+  color: #475569;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.date-pill.active {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #ffffff;
+}
+
+.schedule-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.schedule-item {
+  width: 48%;
+  box-sizing: border-box;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  padding: 18rpx;
+  margin-bottom: 16rpx;
+  background: #ffffff;
+}
+
+.schedule-item.selected {
+  border-color: #1f6b4e;
+  background: #edf7f1;
+}
+
+.schedule-item.sold-out {
+  opacity: 0.45;
+  background: #f8fafc;
+}
+
+.sch-slot {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #132a1f;
+  margin-bottom: 8rpx;
+}
+
+.sch-remain {
+  font-size: 22rpx;
+  color: #1f6b4e;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f1f5f3;
+}
+
+.form-row.no-border {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #334155;
+  font-weight: 600;
+  width: 230rpx;
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: 26rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.step-btn {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #eaf5f0;
+  color: #1f6b4e;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.step-val {
+  margin: 0 28rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22rpx;
+  padding: 20rpx 24rpx;
+  background: #f4f8f6;
+  border-radius: 18rpx;
+}
+
+.total-price {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #d97706;
+  margin-top: 4rpx;
+}
+
+.submit-pill {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+  padding: 22rpx 46rpx;
+  border-radius: 999rpx;
+  box-shadow: 0 10rpx 22rpx rgba(27, 67, 50, 0.24);
+}
+
+.review-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f3;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.review-user {
+  font-weight: 700;
+  color: #132a1f;
+}
+
+.review-stars {
+  color: #d97706;
+  font-weight: 800;
+}
+
+.review-content {
+  font-size: 26rpx;
+  color: #334155;
+  margin-bottom: 8rpx;
+  line-height: 1.55;
+}

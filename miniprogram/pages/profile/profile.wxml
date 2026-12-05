@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card user-card">
+    <block wx:if="{{user}}">
+      <view class="avatar-circle">{{user.nickname[0]}}</view>
+      <view class="user-info">
+        <view class="user-name">{{user.nickname}}</view>
+        <view class="muted">账号：{{user.username}} ｜ 手机：{{user.phone || '未绑定'}}</view>
+      </view>
+      <view class="edit-tag" bindtap="openEdit">编辑资料</view>
+    </block>
+    <block wx:else>
+      <view class="user-info">
+        <view class="user-name">未登录游客</view>
+        <view class="muted">登录后可在线预约、查看核销码及收藏景点</view>
+      </view>
+      <view class="btn-outline login-btn" bindtap="goLogin">去登录</view>
+    </block>
+  </view>
+
+  <!-- 在线修改资料面板 -->
+  <view wx:if="{{editing}}" class="card">
+    <view class="block-title">修改个人资料</view>
+    <view class="edit-row">
+      <text class="muted">昵称</text>
+      <input class="edit-input" value="{{editNickname}}" bindinput="onEditInput" data-key="editNickname" placeholder="请输入新昵称" />
+    </view>
+    <view class="edit-row">
+      <text class="muted">手机号</text>
+      <input class="edit-input" type="number" maxlength="11" value="{{editPhone}}" bindinput="onEditInput" data-key="editPhone" placeholder="请输入11位手机号" />
+    </view>
+    <view class="edit-actions">
+      <view class="btn-outline half-btn" bindtap="cancelEdit">取消</view>
+      <view class="btn-primary half-btn" bindtap="saveProfile">保存修改</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="block-title">我的收藏景点（{{favorites.length}}）</view>
+    <view wx:if="{{favorites.length === 0}}" class="muted">暂无收藏景点，在景点详情页点击收藏即可快速直达</view>
+    <view
+      wx:for="{{favorites}}"
+      wx:key="id"
+      class="fav-item"
+      bindtap="goSpot"
+      data-id="{{item.id}}"
+    >
+      <view class="fav-name">{{item.name}}</view>
+      <view class="muted">{{item.address}} ｜ {{item.price > 0 ? '¥' + item.price : '免费预约'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{user}}" class="btn-outline logout-btn" bindtap="logout">退出当前登录</view>
+</view>

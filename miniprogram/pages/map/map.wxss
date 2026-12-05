@@ -1,0 +1,112 @@
+.map-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rural-map {
+  width: 100%;
+  height: 46vh;
+}
+
+.list-sheet {
+  flex: 1;
+  background: #f4f7f5;
+  padding: 20rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.sheet-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1b4332;
+}
+
+.loc-btn {
+  font-size: 24rpx;
+  color: #2d6a4f;
+  padding: 6rpx 18rpx;
+  border: 2rpx solid #2d6a4f;
+  border-radius: 999rpx;
+}
+
+.nearby-scroll {
+  flex: 1;
+  height: 100%;
+}
+
+.nearby-card {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 14rpx rgba(27, 67, 50, 0.06);
+}
+
+.nb-main {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.nb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.nb-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1b4332;
+}
+
+.nb-dist {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.nb-tags {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 10rpx;
+}
+
+.nb-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.nav-btn, .book-btn {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.nav-btn {
+  background: #edf7f1;
+  color: #2d6a4f;
+  font-weight: 600;
+}
+
+.book-btn {
+  background: #2d6a4f;
+  color: #ffffff;
+  font-weight: 600;
+}
